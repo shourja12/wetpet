@@ -1,0 +1,438 @@
+---
+const currentPath = Astro.url.pathname;
+
+const links = [
+  { href: '/',          label: 'Home' },
+  { href: '/products',  label: 'Products' },
+  { href: '/about',     label: 'About' },
+  { href: '/contact',   label: 'Contact' },
+];
+---
+
+<header class="nav" id="site-nav">
+  <div class="container nav__inner">
+    <!-- Logo -->
+    <a href="/" class="nav__logo" id="nav-logo">
+      <span class="nav__logo-mark">WP</span>
+      <div class="nav__logo-text">
+        <span class="nav__logo-name">Wet Pets</span>
+        <span class="nav__logo-sub">Aquarium Store</span>
+      </div>
+    </a>
+
+    <!-- Desktop links -->
+    <nav class="nav__links" id="nav-links" aria-label="Main navigation">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class:list={['nav__link', { active: currentPath === l.href }]}
+        >
+          {l.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Search -->
+    <div class="nav__search-wrap" id="nav-search-wrap">
+      <button class="nav__search-icon" id="nav-search-btn" aria-label="Open search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <div class="nav__search-box" id="nav-search-box">
+        <svg class="nav__search-box-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="nav-search-input" class="nav__search-input" type="search" placeholder="Search fish, tanks…" autocomplete="off" />
+        <button class="nav__search-close" id="nav-search-close" aria-label="Close search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a href="/contact" class="btn btn--primary nav__cta">Get in Touch</a>
+
+    <!-- Burger -->
+    <button class="nav__burger" id="nav-burger" aria-label="Toggle menu" aria-expanded="false">
+      <span class="nav__burger-line"></span>
+      <span class="nav__burger-line"></span>
+      <span class="nav__burger-line"></span>
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="nav__drawer" id="nav-drawer" aria-hidden="true">
+    {links.map((l) => (
+      <a
+        href={l.href}
+        class:list={['nav__drawer-link', { active: currentPath === l.href }]}
+      >
+        {l.label}
+      </a>
+    ))}
+    <a href="/contact" class="nav__drawer-link nav__drawer-link--cta">Get in Touch</a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    transition: background-color 300ms ease, border-color 300ms ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  .nav.scrolled {
+    background-color: rgba(8, 12, 16, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--clr-border);
+  }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    height: var(--nav-h);
+  }
+
+  /* Logo */
+  .nav__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    flex-shrink: 0;
+  }
+
+  .nav__logo-mark {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent-dk));
+    color: var(--clr-white);
+    font-family: var(--font-heading);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav__logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .nav__logo-name {
+    font-family: var(--font-heading);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+    color: var(--clr-text);
+  }
+
+  .nav__logo-sub {
+    font-size: 10px;
+    letter-spacing: var(--ls-wider);
+    text-transform: uppercase;
+    color: var(--clr-text-dim);
+  }
+
+  /* Desktop links */
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    margin-left: auto;
+  }
+
+  .nav__link {
+    font-family: var(--font-heading);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--clr-text-muted);
+    letter-spacing: var(--ls-wide);
+    position: relative;
+    transition: color var(--dur-base) var(--ease);
+  }
+
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--clr-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease);
+  }
+
+  .nav__link:hover,
+  .nav__link.active {
+    color: var(--clr-text);
+  }
+
+  .nav__link:hover::after,
+  .nav__link.active::after {
+    transform: scaleX(1);
+  }
+
+  .nav__cta {
+    margin-left: var(--sp-6);
+    padding: var(--sp-2) var(--sp-5);
+    font-size: var(--fs-xs);
+    /* Frosted glass override */
+    background: rgba(74, 159, 216, 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(74, 159, 216, 0.25);
+    color: var(--clr-accent-lt);
+    box-shadow: 0 0 20px rgba(74, 159, 216, 0.08), inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+  }
+
+  .nav__cta:hover {
+    background: rgba(74, 159, 216, 0.22);
+    border-color: rgba(74, 159, 216, 0.4);
+    color: var(--clr-white);
+    box-shadow: 0 0 28px rgba(74, 159, 216, 0.15), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  }
+
+  /* ── Burger ─────────────────────────────────────── */
+  .nav__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    position: relative;
+  }
+
+  .nav__burger-line {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background-color: var(--clr-text);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: transform var(--dur-base) var(--ease), opacity var(--dur-fast) var(--ease);
+  }
+
+  .nav__burger-line:nth-child(1) { top: 11px; }
+  .nav__burger-line:nth-child(2) { top: 17px; }
+  .nav__burger-line:nth-child(3) { top: 23px; }
+
+  .nav__burger.open .nav__burger-line:nth-child(1) {
+    top: 17px;
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  .nav__burger.open .nav__burger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav__burger.open .nav__burger-line:nth-child(3) {
+    top: 17px;
+    transform: translateX(-50%) rotate(-45deg);
+  }
+
+  /* ── Drawer ─────────────────────────────────────── */
+  .nav__drawer {
+    display: none;
+    flex-direction: column;
+    background-color: var(--clr-surface);
+    border-top: 1px solid var(--clr-border);
+    padding: var(--sp-4) var(--container-pad);
+    max-height: 0;
+    overflow: hidden;
+  }
+
+  .nav__drawer.open {
+    display: flex;
+    max-height: 400px;
+  }
+
+  .nav__drawer-link {
+    padding: var(--sp-4) 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-medium);
+    color: var(--clr-text-muted);
+    border-bottom: 1px solid var(--clr-border);
+    transition: color var(--dur-base) var(--ease);
+  }
+
+  .nav__drawer-link:hover,
+  .nav__drawer-link.active {
+    color: var(--clr-text);
+  }
+
+  .nav__drawer-link--cta {
+    color: var(--clr-accent);
+    border-bottom: none;
+    margin-top: var(--sp-2);
+    font-weight: var(--fw-semi);
+  }
+
+  /* ── Search ─────────────────────────────────────── */
+  .nav__search-wrap {
+    margin-left: var(--sp-6);
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav__search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    color: var(--clr-text-muted);
+    transition: color var(--dur-base) var(--ease), background var(--dur-base) var(--ease);
+  }
+
+  .nav__search-icon:hover {
+    color: var(--clr-text);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .nav__search-box {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(8, 12, 16, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(74, 159, 216, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 0 var(--sp-3);
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: width 300ms cubic-bezier(0.4,0,0.2,1), opacity 200ms ease;
+  }
+
+  .nav__search-box.open {
+    width: 240px;
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .nav__search-box-icon {
+    color: var(--clr-text-dim);
+    flex-shrink: 0;
+  }
+
+  .nav__search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--clr-text);
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    height: 36px;
+    min-width: 0;
+  }
+
+  .nav__search-input::placeholder {
+    color: var(--clr-text-dim);
+  }
+
+  /* remove native clear button */
+  .nav__search-input::-webkit-search-cancel-button { display: none; }
+
+  .nav__search-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--clr-text-dim);
+    transition: color var(--dur-base) var(--ease);
+  }
+
+  .nav__search-close:hover { color: var(--clr-text); }
+
+  @media (max-width: 768px) {
+    .nav__links,
+    .nav__cta,
+    .nav__search-wrap { display: none; }
+    .nav__burger { display: flex; }
+  }
+</style>
+
+<script>
+  const nav    = document.getElementById('site-nav')!;
+  const burger = document.getElementById('nav-burger')!;
+  const drawer = document.getElementById('nav-drawer')!;
+
+  // Scroll shadow
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // Trigger once on load
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+
+  // Toggle
+  burger.addEventListener('click', () => {
+    const isOpen = burger.classList.toggle('open');
+    drawer.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', String(isOpen));
+    drawer.setAttribute('aria-hidden', String(!isOpen));
+  });
+
+  // Close on link click
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('open');
+      drawer.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+    });
+  });
+
+  // Search bar toggle
+  const searchBtn   = document.getElementById('nav-search-btn')!;
+  const searchBox   = document.getElementById('nav-search-box')!;
+  const searchInput = document.getElementById('nav-search-input') as HTMLInputElement;
+  const searchClose = document.getElementById('nav-search-close')!;
+
+  function openSearch() {
+    searchBox.classList.add('open');
+    searchBtn.style.opacity = '0';
+    searchBtn.style.pointerEvents = 'none';
+    setTimeout(() => searchInput.focus(), 320);
+  }
+
+  function closeSearch() {
+    searchBox.classList.remove('open');
+    searchBtn.style.opacity = '';
+    searchBtn.style.pointerEvents = '';
+    searchInput.value = '';
+  }
+
+  searchBtn.addEventListener('click', openSearch);
+  searchClose.addEventListener('click', closeSearch);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSearch();
+  });
+</script>
